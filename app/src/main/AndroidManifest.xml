@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Permisos de Internet -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Permisos de Ubicación -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+
+    <!-- Permiso para mostrar notificaciones (Necesario para Android 13 - API 33 y superiores) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+
+    <!-- Esto permite que tu app "vea" y descubra otras apps de mapas que manejen URLs "geo:". -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="geo" />
+        </intent>
+        <package android:name="com.google.android.apps.maps" />
+    </queries>
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.App_TFG"
+        tools:targetApi="31">
+
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="AIzaSyBPB0vVMgiFBT2TJ2XDcW7tWAye_1YlSQk" />
+
+        <activity
+            android:name=".LoginActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.App_TFG">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="false"
+            android:label="MainActivity"
+            android:theme="@style/Theme.App_TFG">
+        </activity>
+
+        <activity
+            android:name=".ObservatoryActivity"
+            android:exported="false"
+            android:label="Observatorio"
+            android:theme="@style/Theme.App_TFG">
+        </activity>
+
+        <activity
+            android:name=".GalleryActivity"
+            android:exported="false"
+            android:label="Galería"
+            android:theme="@style/Theme.App_TFG">
+        </activity>
+
+        <activity
+            android:name=".RouteSelectionActivity"
+            android:exported="false"
+            android:label="Seleccionar Ruta"
+            android:theme="@style/Theme.App_TFG">
+        </activity>
+
+        <activity
+            android:name=".RouteDetailsActivity"
+            android:exported="false"
+            android:label="Ruta"
+            android:theme="@style/Theme.App_TFG">
+        </activity>
+
+        <service
+            android:name=".GeofenceTransitionsJobIntentService"
+
+
+            android:permission="android.permission.BIND_JOB_SERVICE"
+
+            android:exported="true" />
+
+    </application>
+
+</manifest>
